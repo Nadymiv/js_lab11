@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Балістичні розрахунки</title>
+  </head>
+  <body>
+    <script>
+      "use strict";
+
+      // Встановлюємо константу (прискорення вільного падіння)
+      const g = 9.81;
+
+      // Отримуємо вхідні дані від користувача
+      let v0 = parseFloat(
+        prompt("Введіть початкову швидкість (v0) в м/с:", "50")
+      );
+      let angleDeg = parseFloat(
+        prompt("Введіть кут кидка (α) в градусах:", "45")
+      );
+
+      // 1. Конвертуємо кут з градусів у радіани для Math функцій
+      let angleRad = angleDeg * (Math.PI / 180);
+
+      // 2. Обчислюємо максимальну висоту підйому (H)
+      // Формула: H = (v0^2 * sin^2(α)) / (2 * g)
+      let hMax = (Math.pow(v0, 2) * Math.pow(Math.sin(angleRad), 2)) / (2 * g);
+
+      // 3. Обчислюємо дальність польоту (L)
+      // Формула: L = (v0^2 * sin(2*α)) / g
+      let lRange = (Math.pow(v0, 2) * Math.sin(2 * angleRad)) / g;
+
+      // Виводимо результати
+      alert("Максимальна висота (H) = " + hMax.toFixed(2) + " м");
+      alert("Дальність польоту (L) = " + lRange.toFixed(2) + " м");
+    </script>
+  </body>
+</html>
